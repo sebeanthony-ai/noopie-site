@@ -1654,3 +1654,26 @@ header .np-lang { width: 92px; }
 .np-ap-screen:has(.np-shot-app) { padding: 0 !important; background: #F7F9FD; }
 .np-ap-screen:has(.np-shot-app) .np-ios-bar { position: relative; z-index: 1; height: 22px; padding: 4px 16px 0; background: #F7F9FD; color: #16181D; }
 .np-shot-app { position: absolute; left: 0; right: 0; top: 22px; width: 100%; height: calc(100% - 22px); object-fit: cover; object-position: top center; display: block; }
+
+/* Exclusif Noopie Premium (14 déc. 2026) */
+.np-x { margin-top: clamp(3rem, 6vw, 5rem); }
+.np-x-head { max-width: 760px; }
+.np-x-grid { margin-top: 26px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.np-x-c { background: #fff; border-radius: 24px; padding: 24px; box-shadow: 0 1px 0 #EEF2F8 inset, 0 10px 30px rgba(31,111,235,.07); }
+.np-x-ico { display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: #EEF4FE; font-size: 22px; }
+.np-x-c h4 { margin: 12px 0 4px; font-family: Fredoka, system-ui, sans-serif; font-weight: 700; font-size: 24px; line-height: 1.1; color: #1A5FD6; }
+.np-x-c p { margin: 0 0 12px; font-family: "DM Sans", sans-serif; font-weight: 700; font-size: 15px; color: #5B544C; }
+.np-x-c ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.np-x-c li { position: relative; padding-left: 26px; font-family: "DM Sans", sans-serif; font-weight: 600; font-size: 14.5px; line-height: 1.4; color: #26211C; }
+.np-x-c li::before { content: ""; position: absolute; left: 0; top: 2px; width: 17px; height: 17px; border-radius: 50%; background: #1F6FEB url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/11px no-repeat; }
+.np-x-gift { margin-top: 16px; display: flex; align-items: center; gap: 14px; background: #FFF4D6; border-radius: 20px; padding: 16px 20px; }
+.np-x-gift span { font-size: 26px; }
+.np-x-gift p { margin: 0; font-family: "DM Sans", sans-serif; font-weight: 600; font-size: 15px; color: #5B4416; }
+.np-x-gift b { color: #26211C; }
+.np-x-cta { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; background: linear-gradient(135deg, #2F80F7, #1A56CC); border-radius: 24px; padding: 22px 24px; color: #fff; }
+.np-x-cta > div { flex: 1 1 280px; display: grid; gap: 2px; }
+.np-x-cta b { font-family: Fredoka, system-ui, sans-serif; font-weight: 700; font-size: 30px; }
+.np-x-cta span { font-family: "DM Sans", sans-serif; font-weight: 700; font-size: 14px; opacity: .92; }
+.np-x-cta .np-a3-btn { background: #FFD25A; color: #26211C; }
+.np-x-more { color: #fff !important; }
+@media (max-width: 760px) { .np-x-grid { grid-template-columns: minmax(0, 1fr); } .np-x-c { padding: 20px; } .np-x-c h4 { font-size: 21px; } }
