@@ -194,10 +194,10 @@
           </div>
           <p class="label" style="margin-top:22px">Votre abonnement</p>
           <div class="plans" role="radiogroup" aria-label="Abonnement">
-            <label class="popt popt--pro"><input type="radio" name="plan" value="premium" checked><span class="rad"></span><span><b>Noopie Premium</b><span class="tag">1er mois offert</span></span><span class="pr">0 € aujourd’hui<small>puis prix à définir</small></span>
-              <ul><li>Historique des positions connues sur 365 jours</li><li>Alertes de pile faible et à horaires</li><li>Le quartier prévenu jusqu’à 5 km en mode perdu</li><li>Noopie autour de vous et copains de balade</li><li>Santé, activité, famille et pet-sitter</li></ul></label>
+            <label class="popt popt--pro"><input type="radio" name="plan" value="premium" checked><span class="rad"></span><span><b>Noopie Premium</b><span class="tag">1er mois offert</span></span><span class="pr">0 € aujourd’hui<small>puis 9,99 €/mois</small></span>
+              <ul><li>ou 89 €/an · Famille 12,99 €/mois (2 à 4 animaux)</li><li>Jauge de proximité et sonnerie</li><li>Alerte de sortie de portée et dernière position connue</li><li>Positions relayées par la communauté, historique 365 jours</li><li>Mode perdu complet : assistance 7 j/7, refuges et vétérinaires prévenus, quartier jusqu’à 5 km</li><li>Reconnaissance par photo des animaux trouvés</li><li>Carnet de santé, rappels, coffre de documents et dossier vétérinaire</li><li>Noopie IA, journal, club, pet-sitters et partage famille</li><li>Pile offerte la 1re année et gravure du nom offerte</li></ul></label>
             <label class="popt"><input type="radio" name="plan" value="none"><span class="rad"></span><span><b>Médaillon seul</b></span><span class="pr">0 €<small>sans abonnement</small></span>
-              <ul><li>Fiche QR : on peut vous appeler en le scannant</li><li>Position partagée par la personne qui scanne</li><li class="no">Jauge, sonnerie, alertes de portée et relais inclus</li></ul></label>
+              <ul><li>Fiche QR : on peut vous appeler en le scannant</li><li>Position partagée par la personne qui scanne</li><li class="no">Sans jauge, sonnerie ni alerte de portée</li><li class="no">Sans carnet de santé ni Noopie IA</li></ul></label>
           </div>
           <div class="actions">
             <button class="btn btn-ghost" data-go="2">← Version</button>
@@ -216,7 +216,7 @@
 <script>
 /* ===== À compléter : lien de paiement (ex. Stripe Payment Link) et prix ===== */
 const PAYMENT_LINK = "";          // ex. "https://buy.stripe.com/xxxx"
-const PRICE = "";                 // ex. "39,90 €"
+const PRICE = "24,90 €";          // prix validé le 14 déc. 2026
 
 const COLORS = [
   {id:"bleu",   name:"Bleu Noopie",   body:"#1E4FC4", dark:"#163A93", paw:"#F4EBDD", halo:"#DCE8FD"},
@@ -290,7 +290,7 @@ function render(pop){
   document.getElementById("rc-color").textContent=state.color.name;
   document.getElementById("rc-ver").textContent=state.ver?VERS[state.ver]:"—";
   document.getElementById("qn").textContent=state.qty;
-  document.getElementById("rc-price").textContent=PRICE||"À définir";
+  document.getElementById("rc-price").textContent=PRICE?(parseFloat(PRICE.replace(",","."))*state.qty).toFixed(2).replace(".",",")+" €":"À définir";
   const pay=document.getElementById("pay");
   pay.href = PAYMENT_LINK
     ? (()=>{const u=new URL(PAYMENT_LINK); u.searchParams.set("client_reference_id",`${state.color.id}-${state.ver}-x${state.qty}`); return u.toString()})()

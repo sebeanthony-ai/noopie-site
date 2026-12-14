@@ -180,7 +180,7 @@
           </div>
         </div>
 
-        <label class="check"><input type="checkbox" id="cgv"> <span>J’accepte les conditions générales de vente<span id="cgv-plan">, ainsi que l’option Noopie Premium si je l’ai choisie (prix à définir)</span>.</span></label>
+        <label class="check"><input type="checkbox" id="cgv"> <span>J’accepte les conditions générales de vente<span id="cgv-plan">, ainsi que l’abonnement Noopie Premium à 9,99 €/mois après le mois offert, si je l’ai choisi</span>.</span></label>
         <span class="err" data-for="cgv"></span>
 
         <button class="btn" id="paybtn" type="submit">
@@ -213,7 +213,7 @@
 
 <script>
 /* ===== Réglages ===== */
-const UNIT_PRICE = null;   // ex. 39.90 — laisser null tant que le prix n'est pas fixé
+const UNIT_PRICE = 24.90;  // prix validé le 14 déc. 2026
 const DEMO = true;          // true = aperçu sans paiement réel (Stripe non connecté)
 
 const COLORS = {
@@ -233,7 +233,7 @@ const ver=qs.get("v")==="chat"?"chat":"chien";
 const VER=ver;
 const qty=Math.min(10,Math.max(1,parseInt(qs.get("q"),10)||1));
 const PLAN=qs.get("p")==="none"?"none":"premium";
-const PREMIUM_PRICE=10;            // € par mois, après le 1er mois offert
+const PREMIUM_PRICE="9,99";            // € par mois, après le 1er mois offert
 const renewal=(()=>{const d=new Date();d.setMonth(d.getMonth()+1);return d.toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})})();
 const fmt=n=>n.toLocaleString("fr-FR",{style:"currency",currency:"EUR"});
 
