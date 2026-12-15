@@ -1677,3 +1677,21 @@ header .np-lang { width: 92px; }
 .np-x-cta .np-a3-btn { background: #FFD25A; color: #26211C; }
 .np-x-more { color: #fff !important; }
 @media (max-width: 760px) { .np-x-grid { grid-template-columns: minmax(0, 1fr); } .np-x-c { padding: 20px; } .np-x-c h4 { font-size: 21px; } }
+
+/* En-tête v2 « épuré, bouton jaune » (15 déc. 2026) */
+header nav[aria-label="Navigation principale"] { gap: 4px !important; }
+header nav[aria-label="Navigation principale"] > a { position: relative; background: none !important; color: #3C4658 !important; font-family: "DM Sans", system-ui, sans-serif; font-weight: 700; font-size: 15.5px !important; padding: 10px 12px !important; border-radius: 0 !important; }
+header nav[aria-label="Navigation principale"] > a:hover, header nav[aria-label="Navigation principale"] > a.is-on { color: #1A5FD6 !important; }
+header nav[aria-label="Navigation principale"] > a::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 6px; height: 6px; border-radius: 50%; background: #E9B04A; transform: translateX(-50%) scale(0); transition: transform .18s; }
+header nav[aria-label="Navigation principale"] > a:hover::after, header nav[aria-label="Navigation principale"] > a.is-on::after { transform: translateX(-50%) scale(1); }
+header .np-lang { width: auto !important; }
+header .np-lang-cur { box-shadow: none !important; background: transparent !important; padding: 0 6px !important; width: auto !important; font-weight: 800; color: #3C4658; }
+header .np-lang-cur:hover { color: #1A5FD6; }
+header .np-hd-login { order: 2; min-width: 0 !important; }
+header .np-hd-login > a { background: transparent !important; box-shadow: none !important; color: #1A5FD6 !important; font-family: "DM Sans", system-ui, sans-serif !important; font-weight: 800 !important; font-size: 15.5px !important; padding: 0 6px !important; min-height: 44px !important; gap: 7px !important; }
+header .np-hd-login > a:hover { background: transparent !important; text-decoration: underline; text-underline-offset: 4px; }
+header .np-hd-cta { order: 3; min-width: 0 !important; background: #FFD25A !important; color: #26211C !important; font-family: "DM Sans", system-ui, sans-serif !important; font-weight: 800 !important; font-size: 15.5px !important; padding: 0 22px !important; box-shadow: 0 8px 20px rgba(233,176,74,.35) !important; }
+header .np-hd-cta:hover { background: #FFC93A !important; }
+header > a[aria-label="Noopie, accueil"] [role="img"] { height: 46px !important; }
+@media (max-width: 1180px) { header nav[aria-label="Navigation principale"] > a { font-size: 14.5px !important; padding: 10px 8px !important; } header > a[aria-label="Noopie, accueil"] [role="img"] { height: 42px !important; } }
+@media (max-width: 1200px) { header .np-hd-login > a { font-size: 0 !important; width: 44px; justify-content: center; } header .np-hd-login > a svg { width: 20px; height: 20px; } header .np-hd-cta { padding: 0 16px !important; font-size: 14.5px !important; } header nav[aria-label="Navigation principale"] { flex-shrink: 1; } }

@@ -433,3 +433,19 @@
   // FR : garder le sélecteur visible après les rendus React
   if (LANG === 'fr') window.addEventListener('load', function () { setTimeout(placePicker, 400); setTimeout(placePicker, 1500); });
 })();
+
+/* En-tête v2 : point doré sous la section affichée (15 déc. 2026) */
+(function () {
+  function spy() {
+    var nav = document.querySelector('header nav[aria-label="Navigation principale"]');
+    if (!nav || nav.__spy) return; nav.__spy = 1;
+    var links = [].slice.call(nav.querySelectorAll('a[href^="#"]'));
+    function upd() {
+      var y = window.scrollY + 140, on = null;
+      links.forEach(function (a) { var el = document.querySelector(a.getAttribute('href')); if (el && el.getBoundingClientRect().top + window.scrollY <= y) on = a; });
+      links.forEach(function (a) { a.classList.toggle('is-on', a === on); });
+    }
+    window.addEventListener('scroll', upd, { passive: true }); upd();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(spy, 800); }); else setTimeout(spy, 800);
+})();
