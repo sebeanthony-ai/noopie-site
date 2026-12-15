@@ -235,15 +235,12 @@ const state = {color:COLORS[0], ver:null, qty:1, plan:"premium"};
 try{ const s=JSON.parse(sessionStorage.getItem("noopie-order")||"null"); if(s && /^#(version|paiement)$/.test(location.hash)){ state.color=COLORS.find(c=>c.id===s.c)||state.color; state.ver=s.v||null; state.qty=s.q||1; state.plan=s.p||"premium"; } }catch(e){}
 const save=()=>{ try{ sessionStorage.setItem("noopie-order",JSON.stringify({c:state.color.id,v:state.ver,q:state.qty,p:state.plan})) }catch(e){} };
 
-function paw(fill){
+function paw(fill, ver){
+  if(ver==="chat") return `<g fill="${fill}"><circle cx="-29" cy="-9" r="9"/><circle cx="-11" cy="-30" r="9"/><circle cx="11" cy="-30" r="9"/><circle cx="29" cy="-9" r="9"/><path d="M0 0c-12 0-24 11-24 21 0 7 5 11 10 10 4 0 6-3 8-3s4 4 6 4 4-4 6-4 4 3 8 3c5 1 10-3 10-10 0-10-12-21-24-21Z"/></g>`;
   return `<g fill="${fill}"><ellipse cx="-30" cy="-14" rx="11" ry="14" transform="rotate(-22 -30 -14)"/><ellipse cx="-11" cy="-34" rx="11" ry="14.5"/><ellipse cx="11" cy="-34" rx="11" ry="14.5"/><ellipse cx="30" cy="-14" rx="11" ry="14" transform="rotate(22 30 -14)"/><path d="M0 -8c-15 0-31 15-31 29 0 13 12 15 20 13 4-1 7-3 11-3s7 2 11 3c8 2 20 0 20-13 0-14-16-29-31-29Z"/></g>`;
 }
 function medal(c, ver){
-  const ears = ver==="chat"
-    ? `<path d="M46 92 L58 30 L98 70 Z" fill="${c.body}"/><path d="M194 92 L182 30 L142 70 Z" fill="${c.body}"/><path d="M60 78 L66 48 L86 68 Z" fill="${c.dark}" opacity=".35"/><path d="M180 78 L174 48 L154 68 Z" fill="${c.dark}" opacity=".35"/>`
-    : ver==="chien"
-    ? `<path d="M52 82 C20 86 14 140 30 172 C40 190 58 182 60 160 Z" fill="${c.dark}"/><path d="M188 82 C220 86 226 140 210 172 C200 190 182 182 180 160 Z" fill="${c.dark}"/>`
-    : "";
+  const ears = "";
   return `<svg viewBox="0 0 240 280" aria-hidden="true">
     <defs><radialGradient id="sh-${c.id}${ver||""}" cx="32%" cy="28%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></radialGradient></defs>
     <circle cx="120" cy="24" r="20" fill="none" stroke="#B9BEC6" stroke-width="7"/><circle cx="120" cy="24" r="20" fill="none" stroke="#E9ECEF" stroke-width="2.5" stroke-dasharray="30 20"/>
@@ -253,8 +250,8 @@ function medal(c, ver){
     <circle cx="120" cy="160" r="96" fill="${c.body}"/>
     <circle cx="120" cy="160" r="96" fill="url(#sh-${c.id}${ver||""})"/>
     <circle cx="120" cy="160" r="84" fill="none" stroke="${c.dark}" stroke-opacity=".25" stroke-width="3"/>
-    <g transform="translate(120 168)">${paw(c.dark)}</g>
-    <g transform="translate(118 164)">${paw(c.paw)}</g>
+    <g transform="translate(120 168)">${paw(c.dark, ver)}</g>
+    <g transform="translate(118 164)">${paw(c.paw, ver)}</g>
   </svg>`;
 }
 
@@ -283,7 +280,7 @@ function render(pop){
     if(pop){p.classList.remove("pop"); void p.offsetWidth; p.classList.add("pop"); setTimeout(()=>p.classList.remove("pop"),350)}
   });
   const vis=[...document.querySelectorAll("[data-preview]")].find(p=>!p.closest("section").hidden);
-  if(window.NoopieMed3D&&vis) NoopieMed3D.show(vis,state.color.body,state.color.paw,step>=2?state.ver:null,state.color.dark);
+  if(window.NoopieMed3D&&vis) NoopieMed3D.show(vis,state.color.body,state.color.paw,step>=2?state.ver:null);
   sw.querySelectorAll(".sw").forEach(b=>b.setAttribute("aria-pressed", b.dataset.c===state.color.id));
   document.querySelectorAll(".ver").forEach(b=>{b.setAttribute("aria-pressed", b.dataset.v===state.ver);});
   document.getElementById("to3").disabled=!state.ver;
@@ -303,6 +300,6 @@ window.addEventListener("hashchange",fromHash);
 fromHash();
 document.addEventListener("np3d-ready",()=>render());
 </script>
-<script type="module" src="refs/medallion3d-order.js?v=3"></script>
+<script type="module" src="refs/medallion3d-order.js?v=4"></script>
 </body>
 </html>

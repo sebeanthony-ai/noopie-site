@@ -82,32 +82,29 @@ async function create(host, opts = {}) {
     const band = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.0515, 8, 160, Math.PI * 2), satin);
     band.scale.set(1, 1, 0.18); band.position.copy(ringM.position); band.rotation.y = Math.PI / 2; medal.add(band);
   }
-  { // patte en relief (face)
+  // Patte en relief (face) : patte de chien (doigts ovales) ou patte de chat (doigts ronds, coussinet à trois lobes)
+  const PAWS = {
+    chien: { toes: [[-30, -14, 11, 14, -22], [-11, -34, 11, 14.5, 0], [11, -34, 11, 14.5, 0], [30, -14, 11, 14, 22]],
+             pad: 'M0 -8c-15 0-31 15-31 29 0 13 12 15 20 13 4-1 7-3 11-3s7 2 11 3c8 2 20 0 20-13 0-14-16-29-31-29Z' },
+    chat:  { toes: [[-29, -9, 9, 9, 0], [-11, -30, 9, 9, 0], [11, -30, 9, 9, 0], [29, -9, 9, 9, 0]],
+             pad: 'M0 0c-12 0-24 11-24 21 0 7 5 11 10 10 4 0 6-3 8-3s4 4 6 4 4-4 6-4 4 3 8 3c5 1 10-3 10-10 0-10-12-21-24-21Z' },
+  };
+  const paws = {};
+  for (const k of ['chien', 'chat']) {
     const paw = new THREE.Group();
-    for (const [x, y, rx, ry, rot] of [[-30, -14, 11, 14, -22], [-11, -34, 11, 14.5, 0], [11, -34, 11, 14.5, 0], [30, -14, 11, 14, 22]]) {
+    for (const [x, y, rx, ry, rot] of PAWS[k].toes) {
       const sh = new THREE.Shape(); sh.absellipse(0, 0, rx, ry, 0, Math.PI * 2, false, 0);
       const m = extrude([sh], 6, 4, pawMat); m.position.set(x * S, -y * S, 0); m.rotation.z = THREE.MathUtils.degToRad(-rot); paw.add(m);
     }
-    paw.add(extrude(shapesFrom('M0 -8c-15 0-31 15-31 29 0 13 12 15 20 13 4-1 7-3 11-3s7 2 11 3c8 2 20 0 20-13 0-14-16-29-31-29Z'), 6, 4, pawMat));
-    paw.position.set(0, -0.08, TH / 2 - 0.02); paw.scale.set(1.28, 1.28, 1.1); medal.add(paw);
+    paw.add(extrude(shapesFrom(PAWS[k].pad), 6, 4, pawMat));
+    paw.position.set(0, -0.08, TH / 2 - 0.02); paw.scale.set(1.28, 1.28, 1.1); paw.visible = k === 'chien'; medal.add(paw);
+    paws[k] = paw;
   }
   { // QR au dos
     const tex = await new THREE.TextureLoader().loadAsync(qrTexUrl);
     tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
     const qr = new THREE.Mesh(new THREE.CircleGeometry(0.72, 128), new THREE.MeshPhysicalMaterial({ map: tex, transparent: true, roughness: 0.35, clearcoat: 0.6, clearcoatRoughness: 0.2 }));
     qr.position.z = -TH / 2 - 0.004; qr.rotation.y = Math.PI; medal.add(qr);
-  }
-  // Version chien / chat : oreilles en silicone (comme les visuels 2D de la commande)
-  const darkMat = new THREE.MeshPhysicalMaterial({ color: opts.dark || 0x173E9C, roughness: 0.55, clearcoat: 0.3, clearcoatRoughness: 0.55, sheen: 0.35, sheenColor: 0xffffff });
-  const innerMat = new THREE.MeshPhysicalMaterial({ color: opts.dark || 0x173E9C, roughness: 0.6, transparent: true, opacity: 0.45 });
-  const ears = { chat: new THREE.Group(), chien: new THREE.Group() };
-  {
-    for (const sx of [-1, 1]) {
-      const m = extrude(shapesFrom(`M${-74 * sx} -66 Q${-66 * sx} -128 ${-62 * sx} -132 Q${-56 * sx} -130 ${-20 * sx} -92 Z`), 12, 5, sil); m.position.z = -0.115; ears.chat.add(m);
-      const inn = extrude(shapesFrom(`M${-60 * sx} -84 L${-58 * sx} -114 L${-36 * sx} -92 Z`), 1, 1, innerMat); inn.position.z = 0.015; ears.chat.add(inn);
-      const d = extrude(shapesFrom(`M${-66 * sx} -80 C${-104 * sx} -76 ${-110 * sx} -18 ${-92 * sx} 14 C${-82 * sx} 32 ${-62 * sx} 24 ${-58 * sx} 0 Z`), 12, 5, darkMat); d.position.z = -0.115; ears.chien.add(d);
-    }
-    ears.chat.visible = ears.chien.visible = false; medal.add(ears.chat, ears.chien);
   }
   medal.position.y = 0.05;
   scene.add(medal);
@@ -134,11 +131,12 @@ async function create(host, opts = {}) {
   host.appendChild(wrap); host.classList.add('is-3d'); resize();
   return {
     wrap,
-    setColors(body, paw, dark) { sil.color.set(body); pawMat.color.set(paw); if (dark) { darkMat.color.set(dark); innerMat.color.set(dark); } dirty = true; },
+    setColors(body, paw) { sil.color.set(body); pawMat.color.set(paw); dirty = true; },
     setVersion(ver) {
-      const was = ears.chat.visible ? 'chat' : ears.chien.visible ? 'chien' : null;
-      ears.chat.visible = ver === 'chat'; ears.chien.visible = ver === 'chien';
-      if (ver && ver !== was) { rotY = -0.35 + Math.round(rotY / (2 * Math.PI)) * 2 * Math.PI; vel = 0; idle = 0; }
+      const was = paws.chat.visible ? 'chat' : 'chien';
+      const now = ver === 'chat' ? 'chat' : 'chien';
+      paws.chat.visible = now === 'chat'; paws.chien.visible = now === 'chien';
+      if (ver && now !== was) { rotY = -0.35 + Math.round(rotY / (2 * Math.PI)) * 2 * Math.PI; vel = 0; idle = 0; }
       dirty = true;
     },
     pop() { wrap.classList.remove('pop'); void wrap.offsetWidth; wrap.classList.add('pop'); }
@@ -156,7 +154,7 @@ async function boot() {
     async show(target, body, paw, ver, dark) {
       if (!order) { if (!pending) pending = create(target, { body, paw, dark }); order = await pending; }
       if (order.wrap.parentNode !== target) { target.appendChild(order.wrap); target.classList.add('is-3d'); }
-      order.setColors(body, paw, dark); order.setVersion(ver || null); order.pop();
+      order.setColors(body, paw); order.setVersion(ver || null); order.pop();
     }
   };
   document.dispatchEvent(new CustomEvent('np3d-ready'));
